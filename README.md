@@ -91,7 +91,7 @@ Session state is persisted via `persist_recovery_state` and survives crashes; co
 - `review-index-entry.schema.json`
 - `sidecar-request-response.schema.json`
 
-- **Pure Rust, local-first**: the primary implementation is a pure Rust workspace — `unsafe_code = "forbid"`, clippy pedantic. The repository also retains a Python parity scaffolding under `src/` + `tests/` (not the mainline, not executed by CI, not part of the supported user path; the archived upstream TypeScript snapshot used for parity comparison is not distributed with this repository). Boundary: [`PARITY.md`](PARITY.md).
+- **Pure Rust, local-first**: the implementation is a pure Rust workspace — `unsafe_code = "forbid"`, clippy pedantic. There is no Python mirror of the workspace to keep in step; the archived upstream TypeScript snapshot used for parity comparison is not distributed with this repository. Boundary: [`PARITY.md`](PARITY.md).
 - **diff_hash binding**: review/verify point to the same code change, preventing "review A, commit B".
 - **The integration layer is experimental / PoC**: the sidecar protocol, JSON Schemas, and the skill package are early integrations without a stable ecosystem contract.
 

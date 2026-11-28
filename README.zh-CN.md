@@ -91,7 +91,7 @@ Sego 是一个由 9 个 crate 组成的 Rust workspace，依赖流向严格分�
 - `review-index-entry.schema.json`
 - `sidecar-request-response.schema.json`
 
-- **纯 Rust，本地优先**：主实现是纯 Rust workspace —— `unsafe_code = "forbid"`，clippy pedantic。仓库另保留 `src/` + `tests/` 的 Python parity 脚手架（非主线、不参与 CI、非支持路径；用于 parity 比对的上游 TypeScript 快照不随本仓库分发）。边界见 [`PARITY.md`](PARITY.md)。
+- **纯 Rust，本地优先**：主实现是纯 Rust workspace —— `unsafe_code = "forbid"`，clippy pedantic。仓库不再维护 workspace 的 Python 镜像；用于 parity 比对的上游 TypeScript 快照不随本仓库分发。边界见 [`PARITY.md`](PARITY.md)。
 - **diff_hash 绑定**：review/verify 指向同一代码差异，防止"审查 A 提交 B"。
 - **Integration 层目前是 experimental / PoC**：sidecar 协议、JSON Schema、skill 包属于早期集成，不承诺稳定生态契约，后续可能演进。
 
