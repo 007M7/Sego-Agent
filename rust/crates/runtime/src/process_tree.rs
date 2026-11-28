@@ -79,7 +79,15 @@ pub fn kill_process_tree(pid: u32) -> Reclamation {
         // A negative pid signals the whole process group; the child must have
         // been spawned with `prepare_process_group`. Without that, this fails
         // and the caller's own `Child::kill` is still what stops the child.
-        ("kill", vec!["-9".to_string(), format!("-{pid}")])
+        //
+        // The `--` is not cosmetic. procps-ng 4.0.4 (the Ubuntu 26.04 runner)
+        // kills the group correctly for `kill -9 -1234` but then exits 1; with
+        // `kill -9 -- -1234` it exits 0. A non-zero exit is exactly what this
+        // module reads as "not reclaimed", so the missing separator made a
+        // successful reclamation look like a failure - 15 tests failed on a
+        // runner upgrade without any code change. Older procps accepts the
+        // separator too, so it is the portable spelling either way.
+        ("kill", vec!["-9".to_string(), "--".to_string(), format!("-{pid}")])
     };
 
     run_kill_command(program, &args)
