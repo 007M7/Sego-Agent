@@ -35,14 +35,18 @@ Do not:
 
 ## Current retained-boundary items
 
-Decision recorded 2026-09-11. These paths are tracked in the public repository and are explicitly bounded, not pending.
+Decision recorded 2026-09-11, revised 2026-11-28 (S-102). These paths are tracked
+in the public repository and are explicitly bounded, not pending.
 
 | Path | Disposition | Note |
 |---|---|---|
-| `src/` | `retained-boundary` | Python porting workspace (parity scaffolding, ~2.1k lines). Not the mainline, not executed by CI, not part of the supported user path. |
-| `tests/` | `retained-boundary` | Python tests for the parity scaffolding. Not executed by CI. |
 | `archive/claude_code_ts_snapshot/` | `not-migrated` | Gitignored and never committed to this repository. Read-only forensic or design reference only. |
 
-The Python scaffolding does not implement user-facing behavior and does not replace the Rust workspace. See [PARITY.md](../PARITY.md) for the public/private layer table.
+The Python parity scaffolding that previously occupied `src/` and `tests/` has been
+removed. It mirrored the Rust workspace's command and tool surface for parity
+bookkeeping, was never built, was not covered by CI, and was not part of the
+supported user path; nothing tracked referenced it. The Rust workspace is the
+definition of the surface. See [PARITY.md](../PARITY.md) for the public/private
+layer table.
 
 Development Cutover completion means the local development entry is clean and governed. It does not mean every legacy idea became product code.
